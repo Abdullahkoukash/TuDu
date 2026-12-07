@@ -2,6 +2,8 @@
 
 TuDu is a personal task planner with a German-language interface. Give a task two dates: **when you want to work on it** and **when it is due**. Both appear in the calendar, so you can see Thursday’s workload even when every deadline falls on Friday.
 
+![TuDu task lists showing university and personal tasks in the German interface](docs/screenshots/task-lists.png)
+
 ## One task, two dates
 
 Imagine a seminar presentation due on Friday. Create a task called **Prepare seminar slides**, add it to a **University** group, and set its planned date to Thursday and its deadline to Friday.
@@ -11,6 +13,10 @@ Imagine a seminar presentation due on Friday. Create a task called **Prepare sem
 | Task list | The slides alongside your other tasks, with their group, priority and completion status. |
 | Calendar | A **Geplant** entry on Thursday and a **Frist** entry on Friday, both for the same task. |
 | Statistics | Counts for planned, completed and overdue tasks, with a breakdown by group. |
+
+![December calendar with planned work and deadlines, including seminar slides scheduled for Thursday](docs/screenshots/calendar.png)
+
+*Both screenshots use fictional tasks in the German interface.*
 
 ## Run locally
 
