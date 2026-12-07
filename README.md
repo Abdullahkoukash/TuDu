@@ -1,59 +1,52 @@
 # TuDu
 
-About This Project
+TuDu is a personal task planner with a German-language interface. Give a task two dates: **when you want to work on it** and **when it is due**. Both appear in the calendar, so you can see Thursday’s workload even when every deadline falls on Friday.
 
-This is a web-based To-Do application with user authentication, allowing multiple users to create, manage, and categorize their tasks. The app supports priorities, recurring tasks, due dates, and categories. It is built with:
+## One task, two dates
 
-Frontend: React.js
-Backend: Node.js
-Database: SQLite 
-Real-time updates: WebSockets (Socket.io)
-Authentication: JWT (JSON Web Tokens)
-AI Features: Smart task recommendations, automated scheduling, and natural language processing for task creation
+Imagine a seminar presentation due on Friday. Create a task called **Prepare seminar slides**, add it to a **University** group, and set its planned date to Thursday and its deadline to Friday.
 
+| View | What you see |
+| --- | --- |
+| Task list | The slides alongside your other tasks, with their group, priority and completion status. |
+| Calendar | A **Geplant** entry on Thursday and a **Fällig** entry on Friday, both for the same task. |
+| Statistics | Counts for planned, completed and overdue tasks, with a breakdown by group. |
 
-## Project Structure
+## Run locally
 
+You’ll need Node.js and npm. The React frontend and Express API run in separate terminals. SQLite runs inside the backend, so there is no database service to start.
 
-TuDu-app/
-│── backend/  
-│   ├── models/          # Database models  
-│   ├── routes/          # API endpoints  
-│   ├── controllers/     # logic  
-│   ├── middleware/      # Authentication, logging  
-│   ├── utils/           # Reusable helper functions  
-│   ├── config/          # Configuration & environment variables  
-│   ├── server.js        # Main server  
-│── frontend/  
-│   ├── components/      # UI components  
-│   ├── pages/           # Main pages (Login, Dashboard)  
-│   ├── services/        # API calls (Axios)  
-│   ├── App.jsx          # Main React app  
-│── database.sql         # SQL setup  
-│── docker-compose.yml   # Deployment  
-│── .env                 # Environment variables  
+Clone the repository:
 
-## Getting Started
+```sh
+git clone https://github.com/Abdullahkoukash/TuDu.git
+cd TuDu
+```
 
-To run the application, you need to start both the Backend (server) and the Frontend (UI).
+**Terminal 1 · API** — from the repository root:
 
-### 1. Start the Backend
-Open a terminal and run:
 ```sh
 cd backend
-npm install  # Install dependencies (only needed once)
-node server.js
+npm ci
+npm start
 ```
-The server will start on `http://localhost:3001`.
 
-### 2. Start the Frontend
-Open a **new** terminal window and run:
+Open [localhost:3001](http://localhost:3001) to check that the API is listening. Start it from the `backend` directory so SQLite resolves `./todo.db` there.
+
+**Terminal 2 · Web app** — from the repository root:
+
 ```sh
 cd frontend
-npm install  # Install dependencies (only needed once)
+npm ci
 npm run dev
 ```
-The frontend will start (usually on `http://localhost:5173`).
 
-### 3. Open in Browser
-Click the link shown in the frontend terminal (e.g., `http://localhost:5173`) to use the app!
+Open the local address printed by Vite, usually [localhost:5173](http://localhost:5173). Register a local test account, then sign in and create your first task.
+
+## Inside the project
+
+- [React pages](frontend/src/pages) implement the task editor, list, calendar and statistics.
+- [API client](frontend/src/services/api.js) connects the browser to the Express server on port 3001.
+- [Express routes](backend/routes) handle accounts, groups and tasks. [SQLite setup](backend/config/db.js) defines their storage.
+
+**Deployment note.** This checkout is intended for local demos. The authentication code contains a hardcoded JWT signing key, and the repository tracks a database and an environment file. Before hosting it for other users, move signing secrets out of the source, rotate any exposed credentials and start with a clean database.
