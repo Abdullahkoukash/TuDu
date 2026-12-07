@@ -9,7 +9,7 @@ Imagine a seminar presentation due on Friday. Create a task called **Prepare sem
 | View | What you see |
 | --- | --- |
 | Task list | The slides alongside your other tasks, with their group, priority and completion status. |
-| Calendar | A **Geplant** entry on Thursday and a **Fällig** entry on Friday, both for the same task. |
+| Calendar | A **Geplant** entry on Thursday and a **Frist** entry on Friday, both for the same task. |
 | Statistics | Counts for planned, completed and overdue tasks, with a breakdown by group. |
 
 ## Run locally
@@ -41,7 +41,7 @@ npm ci
 npm run dev
 ```
 
-Open the local address printed by Vite, usually [localhost:5173](http://localhost:5173). Register a local test account, then sign in and create your first task.
+Open the local address printed by Vite, usually [localhost:5173](http://localhost:5173). Use a local test account to create your first task.
 
 ## Inside the project
 
